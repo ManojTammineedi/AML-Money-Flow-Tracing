@@ -11,8 +11,8 @@ class AMLTracer {
     getApiUrl() {
         // Check if we're in production (deployed)
         if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-            // In production, API is on the same domain
-            return window.location.origin + '/api';
+            // In production, use Vercel API
+            return 'https://your-vercel-app.vercel.app/api';
         }
         // In development, use localhost
         return 'http://localhost:8000';

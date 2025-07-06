@@ -8,36 +8,30 @@ This guide shows you how to deploy your AML application for free using various p
 2. **Environment Variables**: Set up your API keys
 3. **Updated Requirements**: Ensure all dependencies are listed
 
-## 🎯 Option 1: Render (Recommended)
+## 🎯 Option 1: GitHub Pages + Vercel (Recommended)
 
-**Render** offers the easiest deployment with a generous free tier.
+**GitHub Pages** for frontend + **Vercel** for API - completely free, no credit card required!
 
 ### Steps:
-1. **Push to GitHub**:
+1. **Deploy API to Vercel**:
    ```bash
-   git add .
-   git commit -m "Ready for deployment"
-   git push origin main
+   npm install -g vercel
+   vercel --prod
    ```
 
-2. **Deploy on Render**:
-   - Go to [render.com](https://render.com)
-   - Sign up with GitHub
-   - Click "New Web Service"
-   - Connect your GitHub repository
-   - Configure:
-     - **Name**: `aml-money-flow-tracer`
-     - **Environment**: `Python 3`
-     - **Build Command**: `pip install -r requirements.txt`
-     - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-   - Add environment variables:
-     - `ETHERSCAN_API_KEY`: Your Etherscan API key
-     - `BSCSCAN_API_KEY`: Your BSCScan API key
-   - Click "Create Web Service"
+2. **Deploy Frontend to GitHub Pages**:
+   - Go to your GitHub repository
+   - Go to **Settings** → **Pages**
+   - Set **Source** to **GitHub Actions**
+   - Push your code - it will auto-deploy!
 
-3. **Update Frontend**:
-   - Your app will be available at: `https://your-app-name.onrender.com`
-   - The frontend will automatically detect the production URL
+3. **Update API URL**:
+   - Edit `Frontend/script.js`
+   - Replace `your-vercel-app.vercel.app` with your actual Vercel URL
+
+4. **Your app will be live at**:
+   - Frontend: `https://your-username.github.io/your-repo-name`
+   - API: `https://your-app.vercel.app`
 
 ## 🎯 Option 2: Railway
 
