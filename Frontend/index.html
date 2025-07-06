@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AML Money Flow Tracer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>AML Money Flow Tracer</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="darkModeToggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-search"></i> Trace Money Flow</h2>
+                    <form id="traceForm" class="trace-form">
+                        <div class="form-group">
+                            <label for="address">Blockchain Address</label>
+                            <input 
+                                type="text" 
+                                id="address" 
+                                name="address" 
+                                placeholder="Enter blockchain address (e.g., 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa)"
+                                required
+                            >
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="blockchain">Blockchain Network</label>
+                                <select id="blockchain" name="blockchain">
+                                    <option value="bitcoin">Bitcoin</option>
+                                    <option value="ethereum">Ethereum</option>
+                                    <option value="tether">Tether (USDT)</option>
+                                    <option value="bnb">BNB (BSC)</option>
+                                    <option value="solana">Solana</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="maxDepth">Max Depth</label>
+                                <input 
+                                    type="number" 
+                                    id="maxDepth" 
+                                    name="maxDepth" 
+                                    min="1" 
+                                    max="6" 
+                                    value="3"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="minAmount">Minimum Amount</label>
+                                <input 
+                                    type="number" 
+                                    id="minAmount" 
+                                    name="minAmount" 
+                                    min="0.0001" 
+                                    step="0.0001" 
+                                    value="0.001"
+                                >
+                            </div>
+                            
+                            <div class="form-group">
+                                <button type="submit" class="btn-primary" id="traceBtn">
+                                    <i class="fas fa-search"></i>
+                                    <span>Trace Money Flow</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loadingSection" class="loading-section hidden">
+                <div class="card">
+                    <div class="loading-content">
+                        <div class="spinner"></div>
+                        <h3>Tracing Money Flow...</h3>
+                        <p id="loadingMessage">Analyzing blockchain transactions...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2><i class="fas fa-chart-line"></i> Investigation Results</h2>
+                    <div class="results-actions">
+                        <button id="exportBtn" class="btn-secondary">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                        <button id="newTraceBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> New Trace
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalTransactions">0</h3>
+                            <p>Total Transactions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalAmount">0</h3>
+                            <p>Total Amount Traced</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="suspiciousPatterns">0</h3>
+                            <p>Suspicious Patterns</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="finalDestinations">0</h3>
+                            <p>Final Destinations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Results -->
+                <div class="results-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="overview">
+                            <i class="fas fa-eye"></i> Overview
+                        </button>
+                        <button class="tab-btn" data-tab="transactions">
+                            <i class="fas fa-list"></i> Transactions
+                        </button>
+                        <button class="tab-btn" data-tab="suspicious">
+                            <i class="fas fa-exclamation-triangle"></i> Suspicious Patterns
+                        </button>
+                        <button class="tab-btn" data-tab="flow">
+                            <i class="fas fa-project-diagram"></i> Flow Diagram
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- Overview Tab -->
+                        <div id="overview" class="tab-pane active">
+                            <div class="card">
+                                <h3>Investigation Summary</h3>
+                                <div id="overviewContent"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Transactions Tab -->
+                        <div id="transactions" class="tab-pane">
+                            <div class="card">
+                                <h3>Transaction Details</h3>
+                                <div id="transactionsContent"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Suspicious Patterns Tab -->
+                        <div id="suspicious" class="tab-pane">
+                            <div class="card">
+                                <h3>Suspicious Patterns Detected</h3>
+                                <div id="suspiciousContent"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Flow Diagram Tab -->
+                        <div id="flow" class="tab-pane">
+                            <div class="card">
+                                <h3>Money Flow Visualization</h3>
+                                <div id="flowContent">
+                                    <div class="flow-placeholder">
+                                        <i class="fas fa-project-diagram"></i>
+                                        <p>Flow diagram will be displayed here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section hidden">
+                <div class="card error-card">
+                    <div class="error-content">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>Error</h3>
+                        <p id="errorMessage">An error occurred while tracing the money flow.</p>
+                        <button id="retryBtn" class="btn-primary">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 AML Money Flow Tracer. Built for Anti-Money Laundering analysis.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
