@@ -3,3 +3,4 @@ aml_env/
 .env
 aml_production.db
 .DS_Store
+.vercel

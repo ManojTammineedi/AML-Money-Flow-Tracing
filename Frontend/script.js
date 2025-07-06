@@ -12,7 +12,7 @@ class AMLTracer {
         // Check if we're in production (deployed)
         if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
             // In production, use Vercel API
-            return 'https://your-vercel-app.vercel.app/api';
+            return 'https://aml-o4ka2n8y9-manojtammineedis-projects.vercel.app';
         }
         // In development, use localhost
         return 'http://localhost:8000';
