@@ -198,9 +198,9 @@ class AMLTracer {
                 <div class="flow-summary">
                     <h4>Flow Summary</h4>
                     <div class="summary-details">
-                        <p><strong>Total Traced Amount:</strong> ${this.formatAmount(flowData.flow_summary.total_traced_amount || 0)}</p>
-                        <p><strong>Transaction Chains:</strong> ${flowData.flow_summary.transaction_chains || 0}</p>
-                        <p><strong>Final Destinations:</strong> ${flowData.flow_summary.final_destinations?.length || 0}</p>
+                        <p><strong>Total Traced Amount:</strong> ${this.formatAmount(flowData.flow_summary.total_amount_traced || 0)}</p>
+                        <p><strong>Transaction Chains:</strong> ${flowData.flow_summary.total_transactions || 0}</p>
+                        <p><strong>Final Destinations:</strong> ${flowData.flow_summary.final_destination_count || 0}</p>
                     </div>
                 </div>
             `;
@@ -229,10 +229,10 @@ class AMLTracer {
                         <span class="transaction-amount">${this.formatAmount(tx.amount || 0)}</span>
                     </div>
                     <div class="transaction-details">
-                        <span><strong>From:</strong> ${this.truncateHash(tx.from_address || 'Unknown')}</span>
-                        <span><strong>To:</strong> ${this.truncateHash(tx.to_address || 'Unknown')}</span>
-                        <span><strong>Status:</strong> ${tx.status || 'Unknown'}</span>
-                        <span><strong>Block:</strong> ${tx.block_number || 'Unknown'}</span>
+                        <span><strong>From:</strong> ${this.truncateHash(tx.from || 'Unknown')}</span>
+                        <span><strong>To:</strong> ${this.truncateHash(tx.to || 'Unknown')}</span>
+                        <span><strong>Depth:</strong> ${tx.depth || 'Unknown'}</span>
+                        <span><strong>Timestamp:</strong> ${tx.timestamp ? new Date(tx.timestamp).toLocaleString() : 'Unknown'}</span>
                     </div>
                 </div>
             `;
