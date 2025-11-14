@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: manojtammineedi/aml-backend
+    container_name: aml-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - BSCSCAN_API_KEY=${BSCSCAN_API_KEY}
+    env_file:
+      - .env
+    volumes:
+      - ./aml_production.db:/app/aml_production.db
+    networks:
+      - aml-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    image: manojtammineedi/aml-frontend
+    container_name: aml-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - aml-network
+
+networks:
+  aml-network:
+    driver: bridge
+

@@ -9,13 +9,15 @@ class AMLTracer {
     }
 
     getApiUrl() {
-        // Check if we're in production (deployed)
-        if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-            // In production, use Vercel API
-            return 'https://aml-o4ka2n8y9-manojtammineedis-projects.vercel.app';
+        // If served from the same origin (nginx proxy), use relative URLs
+        // This works when frontend and API are served through nginx proxy
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            // Development: direct connection to backend
+            return 'http://localhost:8000';
         }
-        // In development, use localhost
-        return 'http://localhost:8000';
+        // Production/Docker: use relative URLs (nginx will proxy to backend)
+        // This allows the frontend to call the API on the same domain
+        return '';
     }
 
     init() {
